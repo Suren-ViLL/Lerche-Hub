@@ -1,0 +1,412 @@
+/* Lerche Hub · Modern Minimalist Cool White-Gray Shell */
+:root,
+[data-theme="dark"],
+:root[data-theme="dark"] {
+  --paper: #14161a;
+  --wash: #1b1e24;
+  --ink: #eef0f4;
+  --soft-ink: #9aa2b1;
+  --layer: #1f232a;
+  --inversion: 1;
+}
+:root[data-theme="light"],
+[data-theme="light"] {
+  --paper: #f8f9fb;
+  --wash: #f2f4f7;
+  --ink: #181a1f;
+  --soft-ink: #667085;
+  --layer: #ffffff;
+  --inversion: 0;
+}
+:root,
+:root[data-theme],
+[data-theme] {
+  --book: Georgia, "Songti SC", "STSong", "SimSun", serif;
+  --background: var(--paper);
+  --sidebar: var(--wash);
+  --card: var(--layer);
+  --popover: var(--layer);
+  --foreground: var(--ink);
+  --card-foreground: var(--ink);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary-foreground: var(--ink);
+  --accent-foreground: var(--ink);
+  --muted-foreground: var(--soft-ink);
+  --dim: var(--soft-ink);
+  --mint: var(--ink);
+  --ring: var(--soft-ink);
+  --border: color-mix(in srgb, var(--ink) 9%, transparent);
+  --input: color-mix(in srgb, var(--ink) 16%, transparent);
+  --accent: color-mix(in srgb, var(--ink) 6%, transparent);
+  --secondary: color-mix(in srgb, var(--ink) 3.5%, transparent);
+  --muted: var(--accent);
+  --settings-card: var(--layer);
+  --settings-card-border: var(--border);
+  --island-fill: var(--paper);
+  --island-outline: var(--input);
+  --meter-track: var(--border);
+  --panel: var(--layer);
+  --segment-selected: var(--layer);
+}
+::selection {
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.apple-app {
+  font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.apple-sidebar {
+  padding: 0 10px 10px;
+  flex: 0 0 184px;
+  width: 184px;
+  position: relative;
+  isolation: isolate;
+  transition: width 160ms ease, flex-basis 160ms ease, padding 160ms ease;
+}
+.apple-sidebar.is-collapsed {
+  flex: 0 0 58px;
+  width: 58px;
+  padding: 0 7px 10px;
+  align-items: center;
+}
+.apple-sidebar.is-collapsed nav {
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+}
+.apple-sidebar.is-collapsed .sidebar-group {
+  width: 100%;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.apple-sidebar.is-collapsed .sidebar-group:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.apple-sidebar.is-collapsed .apple-navigation[data-slot="button"] {
+  width: 38px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 9px;
+}
+.apple-sidebar.is-collapsed .apple-navigation.is-selected::after {
+  display: none;
+}
+.apple-sidebar.is-collapsed .sidebar-product {
+  justify-content: center;
+  padding: 2px 0 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  width: 100%;
+}
+.sidebar-collapse-row {
+  margin-top: auto;
+  padding-top: 8px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.sidebar-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 30px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--soft-ink);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 140ms, color 140ms;
+}
+.sidebar-collapse-btn:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+.sidebar-collapsed-menu > [data-slot="button"] {
+  width: 32px;
+  height: 26px;
+  padding: 0;
+  opacity: 0.7;
+}
+.sidebar-drag-space {
+  height: 18px;
+  order: -2;
+}
+.apple-sidebar .sidebar-product {
+  order: -1;
+  gap: 8px;
+  padding: 2px 2px 12px;
+  margin: 0 0 10px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.sidebar-product > img {
+  border-radius: 8px;
+}
+.sidebar-product strong {
+  font: 600 14px/1.2 "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  letter-spacing: -0.2px;
+}
+.sidebar-product span {
+  font-size: 10.5px;
+  letter-spacing: 0.2px;
+}
+.apple-sidebar nav {
+  gap: 12px;
+  padding: 0 1px;
+}
+.sidebar-group {
+  gap: 2px;
+}
+.sidebar-group-title {
+  padding: 0 9px 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+}
+.apple-navigation[data-slot="button"] {
+  height: 32px;
+  padding: 0 10px;
+  gap: 9px;
+  font-size: 13px;
+  border-radius: 8px;
+  letter-spacing: 0;
+  transition: background-color 0.14s, color 0.14s;
+}
+.apple-navigation .sidebar-symbol {
+  color: inherit;
+  box-shadow: none;
+  background: transparent;
+}
+.sidebar-symbol svg {
+  width: 16px;
+  height: 16px;
+}
+.apple-app .apple-navigation.is-selected[data-slot="button"] {
+  background: var(--ink);
+  color: var(--layer);
+  position: relative;
+}
+.apple-navigation.is-selected::after {
+  content: "";
+  margin-left: auto;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: currentColor;
+}
+.sidebar-river {
+  display: none;
+}
+
+/* Fix Panel -> QuotaBlocks icon slot clipping (Grip + AgentLogo side-by-side) */
+.settings-row-icon:has(.display-block-icon) {
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+}
+.display-block-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1;
+}
+.settings-row-main > .settings-row-icon:has(.display-block-icon) + .settings-row-text {
+  margin-left: 2px;
+}
+
+/* Eliminate double scrollbar on Workspace page and expand usable width */
+.apple-content:has(.chat-page) .settings-header {
+  padding-top: clamp(16px, 2.2vh, 24px);
+  padding-bottom: 10px;
+}
+.apple-content:has(.chat-page) .settings-header .settings-column {
+  padding-bottom: 10px;
+  max-width: min(1400px, 100%);
+}
+.settings-scroll:has(.chat-page) {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 4px clamp(16px, 2.2vw, 30px) 14px;
+}
+.settings-scroll:has(.chat-page) > .settings-column {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: min(1400px, 100%);
+  display: flex;
+  flex-direction: column;
+}
+.settings-scroll:has(.chat-page) .settings-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.apple-content {
+  --settings-inset: 16px;
+}
+.apple-content .settings-header {
+  padding-top: clamp(22px, 3.6vh, 32px);
+  padding-bottom: 14px;
+}
+.settings-header .settings-column {
+  position: relative;
+  padding-bottom: 12px;
+  isolation: isolate;
+}
+.settings-header .settings-column::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--border);
+}
+.settings-header h1 {
+  font: 600 22px/1.25 "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  letter-spacing: -0.01em;
+}
+.settings-header p {
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 18px;
+  max-width: 72%;
+  text-wrap: pretty;
+}
+.ink-scenery {
+  display: none;
+}
+.settings-section-header {
+  padding-inline: 2px;
+}
+.settings-section-header h2 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.settings-section-header h2::before {
+  display: none;
+}
+.apple-app .settings-card {
+  border-radius: 10px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 3%, transparent);
+}
+.settings-card .settings-row {
+  min-height: 46px;
+}
+.settings-row .settings-row-value {
+  font-size: 12px;
+}
+.settings-row-subtitle,
+.settings-row-detail {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.apple-app .brand-dot.is-green {
+  background: var(--ink);
+}
+.apple-app .brand-dot.is-orange {
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.apple-app .overview-setting:hover {
+  background: var(--secondary);
+}
+.apple-app [data-slot="switch"][data-state="checked"] {
+  background: var(--ink);
+}
+.apple-app [data-slot="switch-thumb"] {
+  background: var(--layer);
+}
+.apple-app
+  [data-slot="switch"][data-state="unchecked"]
+  [data-slot="switch-thumb"] {
+  background: white;
+}
+.apple-app [data-slot="slider-thumb"] {
+  border: 1px solid var(--ink);
+  background: var(--layer);
+}
+.apple-app [data-slot="select-trigger"],
+.apple-app [data-slot="input"] {
+  border-radius: 4px;
+  box-shadow: none;
+}
+/* Keep Statistics charts monochrome ink-wash, while letting HUD mascots,
+ * status indicators, and Workspace avatars render in crisp full color. */
+.statistics-body,
+.statistics-scroll {
+  filter: grayscale(1);
+}
+.statistics-window .statistics-toolbar {
+  border-bottom: 1px solid var(--input);
+}
+.statistics-window .stats-figures {
+  font-variant-numeric: tabular-nums;
+}
+.statistics-window [data-slot="card"] {
+  border-radius: 5px;
+}
+.hud-source-footer {
+  background-image: none;
+}
+.hud-source-footer:has(> :nth-child(3)) {
+  background-image: none;
+}
+.hud-scene[data-appearance="dark"] .hud-source-footer {
+  background-image: none;
+}
+.hud-source-account-heading,
+.hud-source-provider-heading {
+  letter-spacing: 0.025em;
+}
+.hud-scene .hud-card {
+  border-radius: 6px !important;
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
+}
+@media (max-height: 630px) {
+  .apple-content .settings-header {
+    padding-top: 27px;
+    padding-bottom: 14px;
+  }
+  .apple-sidebar nav {
+    gap: 16px;
+  }
+  .apple-sidebar .sidebar-product {
+    margin-bottom: 14px;
+    padding-bottom: 16px;
+  }
+  .sidebar-river {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .ink-scenery,
+  .sidebar-river {
+    display: none;
+  }
+  .apple-navigation.is-selected {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}

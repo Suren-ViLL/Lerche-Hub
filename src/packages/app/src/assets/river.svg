@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" fill="#171716">
+  <defs>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-opacity=".58"/><stop offset="1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bank" x2=".2" y2="1">
+      <stop stop-opacity=".94"/><stop offset="1" stop-opacity=".06"/>
+    </linearGradient>
+    <path id="pine" d="M0 1l.5-16 1 16zm-5-4 5-6-4 1 5-7 4 6-3-1 5 6-5-1 6 4-8-1-7 1z"/>
+    <path id="bird" d="M0 1Q5 0 8 4q3-5 11-4Q11 1 8 7 5 3 0 1"/>
+    <filter id="grain" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".18 .28" numOctaves="3" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <circle cx="284" cy="37" r="20" opacity=".085"/>
+  <g filter="url(#grain)">
+    <path fill="url(#mist)" opacity=".37" d="M30 79l64-11 33-14 11 1 23-9 16 4 40-21 14 3 14-9 18 4 34 26 48 11 38 14z"/>
+    <path fill="url(#mist)" opacity=".56" d="M76 83l54-19 23-2 18-10 11 2 12-5 24 9 17-3 26-8 21-3 14-9 7-1 18-13 9 3 20 22 13 3 27 19 10 14z"/>
+    <path fill="url(#mist)" d="M175 80l46-9 38-14 7-4 5 1 29-11 10 4 12-2 12-5 15 3 38 14 17 20z"/>
+    <path fill="url(#bank)" d="M239 83l33-10 17-2 15-7 13-1 9-7 12-3 11-11 5 1 11-8 11-1 26-10v60z"/>
+    <path opacity=".62" d="M271 74l30-7 19-4 21-13-17 13-19 4zm46-17 34-21-7 7 19-10-8 6 16-4 19-16-8 11 23-11v10l-29 6-8 6-19 2-8 5-9 1zm-2 15 25-12-8 7 23-11-8 8 18-8-12 7z"/>
+    <path opacity=".76" d="M304 80q21-5 43-6l21-10 8-1 25-12v31zm-205 2 14-3 8 1 28-9 3 1 9-4 17 4 10-1 22 7-15-1 36 7z"/>
+    <path opacity=".22" d="M0 85l43-4 23-7 6 2 25-8 17 2 37 11z"/>
+  </g>
+  <g opacity=".9">
+    <use href="#pine" transform="translate(351 73) scale(.6 .9)"/>
+    <use href="#pine" transform="translate(357 72) scale(.55 .7)"/>
+    <use href="#pine" transform="translate(365 68) scale(.75 1.2)"/>
+    <use href="#pine" transform="translate(372 67) scale(.9 1.6)"/>
+    <use href="#pine" transform="translate(377 65) scale(.65 1.2)"/>
+    <use href="#pine" transform="translate(387 66) scale(.85 2)"/>
+    <use href="#pine" transform="translate(394 65) scale(.7 1.6)"/>
+    <use href="#pine" transform="translate(149 74) scale(.4 .65)"/>
+    <use href="#pine" transform="translate(154 72) scale(.44 .85)"/>
+    <use href="#pine" transform="translate(162 71) scale(.32 .48)"/>
+    <use href="#pine" transform="translate(175 76) scale(.5 .8)"/>
+  </g>
+  <path opacity=".55" d="M75 84q77-3 174 0l-84 1zm100 5 35-1 19 1zm118-5 107-3v2zm-32 4 92-2-23 2zm-146 7 60-2-23 2zm96 3 75-2-24 2z"/>
+  <path d="M227 89q12 2 28-1l-5 4h-18zm9 0 1-9 3 8zm1-10-2-1 3-2 2 2zm1 3-10 13 11-12"/>
+  <use href="#bird" transform="translate(102 37) rotate(-10) scale(.93)"/>
+  <use href="#bird" transform="translate(127 23) rotate(-7) scale(.72)"/>
+  <use href="#bird" transform="translate(146 31) rotate(8) scale(.51)"/>
+</svg>

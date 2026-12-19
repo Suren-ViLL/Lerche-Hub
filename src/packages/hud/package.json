@@ -1,0 +1,49 @@
+{
+  "name": "@agent-hud/hud",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "exports": {
+    "./BotMark": "./src/BotMark.tsx",
+    "./archive-along": "./src/archive-along.ts",
+    "./archive-ways": "./src/archive-ways.ts",
+    "./HUDArtwork": "./src/HUDArtwork.tsx",
+    "./HUDGlow": "./src/HUDGlow.tsx",
+    "./HUDScene": "./src/HUDScene.tsx",
+    "./GuideDock": "./src/GuideDock.tsx",
+    "./HoverPanel": "./src/HoverPanel.tsx",
+    "./PanelBackdrop": "./src/panel/PanelBackdrop.tsx",
+    "./PanelContext": "./src/PanelContext.tsx",
+    "./bots/mark-director": "./src/bots/mark-director.ts",
+    "./bots/mascots": "./src/bots/mascots.ts",
+    "./geometry": "./src/geometry.ts",
+    "./ground": "./src/ground.tsx",
+    "./hud-ground": "./src/scene/hud-ground.ts",
+    "./model": "./src/model.ts",
+    "./panel/added-sections": "./src/panel/added-sections.ts",
+    "./panel/quota-groups": "./src/panel/quota-groups.ts",
+    "./usage-meter/arcs": "./src/usage-meter/arcs.ts",
+    "./usage-meter/mark-usage": "./src/usage-meter/mark-usage.tsx",
+    "./inspect/permission-names": "./src/inspect/permission-names.ts"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "dependencies": {
+    "@agent-hud/protocol": "workspace:*",
+    "@agent-hud/ui": "workspace:*",
+    "lucide-react": "catalog:",
+    "motion": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

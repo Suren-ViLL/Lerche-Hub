@@ -1,0 +1,18 @@
+[package]
+name = "agent-hud"
+version.workspace = true
+description = "Lerche Hub for macOS, Windows and Linux"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[build-dependencies]
+tauri-build = { version = "=2.8.0", features = [] }
+
+[dependencies]
+tauri = { version = "=2.13.0", features = ["tray-icon"] }
+agent-hud-host.workspace = true

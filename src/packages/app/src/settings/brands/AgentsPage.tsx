@@ -1,0 +1,278 @@
+/* Settings → Agents: what holds for every agent at the top (approvals, how
+ * long a request waits, messages between agents), then the agents, a row
+ * each with its state, its quota in a few words and its switch, and the
+ * chosen agent's own page: what Agent HUD can do with it and what it
+ * added to it, then messages (its source, switches and approvals), then its
+ * quota (where it is read from, its accounts and what the panel shows of
+ * them).
+ * The check at launch says in a line whether everything Agent HUD adds to
+ * the agents is in place. */
+import type { NativeMethod, PanelLayout, Snapshot } from "@agent-hud/protocol";
+import { useEffect, useState } from "react";
+import { useT } from "@agent-hud/ui/format-context";
+import { AgentMessagesRow } from "../agent-plugins/AgentMessagesRow";
+import { usePerform } from "../agents/use-perform";
+import { Menu, Segments, ToggleRow } from "../SettingsControls";
+import { Collapsible, Notice, Page, Row, Section } from "../SettingsPrimitives";
+import { agentItems, brandProblem, brandQuota } from "./agent-items";
+import { BrandMessages } from "./BrandMessages";
+import { BrandQuota, RefreshButton } from "./BrandQuota";
+import { BrandSplit, type BrandListItem } from "./BrandSplit";
+import { BrandAbilities } from "./BrandAbilities";
+import { BrandFittings, BrandFittingsLine } from "./BrandFittings";
+import { useBrandRows } from "./use-brand-rows";
+import { useLaunchCheck } from "./use-launch-check";
+
+type Action = (
+  method: NativeMethod,
+  params?: Record<string, unknown>,
+) => Promise<unknown>;
+
+export function AgentsPage({
+  snapshot,
+  action,
+  layout,
+  onLayout,
+  open,
+}: {
+  snapshot: Snapshot;
+  action: Action;
+  /** The selected screen's panel layout, and the way to save it. */
+  layout: PanelLayout;
+  onLayout: (layout: PanelLayout) => Promise<unknown>;
+  /** The agent whose page a link opened. */
+  open?: string | null;
+}) {
+  const t = useT();
+  const found = useBrandRows(snapshot, action);
+  const launch = useLaunchCheck();
+  const { pending, error, perform } = usePerform();
+  // The check was run again by hand and is done: said for a moment.
+  const [checked, setChecked] = useState(false);
+  useEffect(() => {
+    if (!checked) return;
+    const timer = setTimeout(() => setChecked(false), 3000);
+    return () => clearTimeout(timer);
+  }, [checked]);
+  const checking = launch.running || found.checking;
+  const settings = snapshot.settings;
+  const set = (key: string, value: unknown) =>
+    action("set_setting", { key, value });
+  const rows = found.rows ?? [];
+  const items = agentItems(t, snapshot, layout, rows, launch.check);
+  const toggle = (item: BrandListItem, on: boolean) =>
+    void perform(async () => {
+      const row = rows.find((one) => one.id === item.id);
+      for (const engine of row?.engines ?? [])
+        await action("set_provider", { id: engine.id, enabled: on });
+    });
+  // Each brand with something wrong, once; one alone says what, in its
+  // own words.
+  const problems = rows.flatMap((row) => {
+    const problem = brandProblem(launch.check, row.id);
+    return problem ? [problem] : [];
+  });
+  const failing = problems.map((problem) => problem.name);
+  const only = problems.length === 1 ? problems[0].note : null;
+  // Things the person turned off or took out are their choice, not a
+  // problem: the line stays green but does not call everything in place.
+  const chosenOff = [
+    ...new Set(
+      (launch.check?.rows ?? [])
+        .filter((row) => row.state === "off" || row.state === "removed")
+        .filter((row) => rows.some((one) => one.id === row.brand))
+        .map((row) => row.name),
+    ),
+  ];
+  const approval = t("When an agent needs approval");
+  const above = (
+    <>
+      <div className="brand-check" role="status">
+        <span
+          className={`brand-dot is-${
+            launch.failed
+              ? "orange"
+              : !launch.check || launch.check.monitorOnly
+                ? "gray"
+                : failing.length
+                  ? "orange"
+                  : "green"
+          }`}
+        />
+        <span>
+          {launch.failed
+            ? t("Agent check failed. Try again.")
+            : launch.check?.monitorOnly
+              ? t(
+                  "Monitoring only. Restart Lerche Hub and enable collaboration to connect your agents.",
+                )
+              : !launch.check
+                ? t("Checking what Agent HUD adds to your agents…")
+                : only
+                  ? t("Launch check: {{what}}", { what: only })
+                  : failing.length
+                    ? t(
+                        "Launch check: something could not be added to {{agents}}.",
+                        {
+                          agents: failing.join(", "),
+                        },
+                      )
+                    : chosenOff.length
+                      ? t(
+                          "Launch check: nothing to fix. Some of it is turned off in {{agents}}.",
+                          { agents: chosenOff.join(", ") },
+                        )
+                      : t(
+                          "Launch check: everything Agent HUD adds to your agents is in place.",
+                        )}
+        </span>
+        <button
+          type="button"
+          className="settings-link"
+          disabled={
+            pending || checking || checked || (!launch.check && !launch.failed)
+          }
+          onClick={() =>
+            void perform(async () => {
+              await launch.again();
+              if (await found.recheck()) setChecked(true);
+            })
+          }
+        >
+          {checking
+            ? t("Checking…")
+            : checked
+              ? t("Checked just now")
+              : t("Check again")}
+        </button>
+      </div>
+      {error && <Notice tone="error">{error}</Notice>}
+      <Section>
+        <Row anchor="approvals" title={approval}>
+          <Segments
+            label={approval}
+            value={settings.autoApprove === true ? "auto" : "ask"}
+            options={[
+              ["ask", t("Ask every time")],
+              ["auto", t("Allow automatically")],
+            ]}
+            disabled={pending}
+            change={(value) =>
+              void perform(() => set("autoApprove", value === "auto"))
+            }
+          />
+        </Row>
+        <Row
+          title={t("Wait for an answer")}
+          subtitle={t("Then the request goes back to the client.")}
+        >
+          <Menu
+            label={t("Wait for an answer")}
+            value={String(settings.approvalWaitMinutes ?? 10)}
+            options={[1, 3, 5, 10, 30, 60].map((minutes) => [
+              String(minutes),
+              t("{{count}} minutes", { count: minutes }),
+            ])}
+            disabled={pending}
+            change={(value) =>
+              void perform(() => set("approvalWaitMinutes", Number(value)))
+            }
+          />
+        </Row>
+        <ToggleRow
+          anchor="take-over"
+          title={t("Take over when I send a message")}
+          subtitle={t(
+            "If another program has the session open, Agent HUD waits for its current turn, closes it there and goes on with it. Sessions open in the Codex app stay there. Messages between agents never do this.",
+          )}
+          checked={settings.takeOver !== false}
+          disabled={pending}
+          change={(on) => void perform(() => set("takeOver", on))}
+        />
+      </Section>
+      <Collapsible title={t("Messages between agents")}>
+        <AgentMessagesRow snapshot={snapshot} action={action} t={t} />
+      </Collapsible>
+    </>
+  );
+  return (
+    <Page>
+      <BrandSplit
+        items={items}
+        loading={found.loading}
+        first={open}
+        above={above}
+        pending={pending}
+        toggle={toggle}
+        switchLabel={(item) => t("Enable {{agent}}", { agent: item.name })}
+        headerAction={() => (
+          <RefreshButton t={t} refresh={() => action("refresh")} />
+        )}
+      >
+        {(id) => {
+          const row = rows.find((one) => one.id === id);
+          if (!row) return null;
+          const quota = brandQuota(snapshot, layout, row);
+          return (
+            <>
+              {/* What Agent HUD can do with it, and what it added to it. */}
+              {row.engines.length > 0 && (
+                <>
+                  <BrandAbilities
+                    t={t}
+                    row={row}
+                    more={
+                      <BrandFittingsLine t={t} row={row} check={launch.check} />
+                    }
+                  />
+                  <BrandFittings
+                    t={t}
+                    row={row}
+                    check={launch.check}
+                    fix={launch.fix}
+                  />
+                </>
+              )}
+              {row.engines.length > 0 && (
+                <>
+                  <h3 className="brand-part">{t("Messages")}</h3>
+                  <BrandMessages
+                    t={t}
+                    snapshot={snapshot}
+                    row={row}
+                    action={action}
+                    reload={found.reload}
+                  />
+                </>
+              )}
+              {row.quota.length > 0 && (
+                <>
+                  <h3 className="brand-part">{t("Quota")}</h3>
+                  {quota ? (
+                    <BrandQuota
+                      t={t}
+                      snapshot={snapshot}
+                      action={action}
+                      item={quota}
+                      brand={row}
+                      layout={layout}
+                      onLayout={onLayout}
+                    />
+                  ) : (
+                    <Notice>
+                      {row.here
+                        ? t("Nothing read yet")
+                        : t(
+                            "Not on this computer, so there is nothing of it to read yet.",
+                          )}
+                    </Notice>
+                  )}
+                </>
+              )}
+            </>
+          );
+        }}
+      </BrandSplit>
+    </Page>
+  );
+}

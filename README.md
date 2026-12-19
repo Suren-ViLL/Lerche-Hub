@@ -12,11 +12,19 @@
 
 [**下载安装包 (v0.2.5)**](https://github.com/Suren-ViLL/Lerche-Hub/releases/download/v0.2.5/Lerche-Hub-0.2.5-windows-x64-setup.exe) ·
 [**绿色便携包**](https://github.com/Suren-ViLL/Lerche-Hub/releases/download/v0.2.5/Lerche-Hub-0.2.5-windows-x64-portable.zip) ·
-[**演示视频**](https://github.com/Suren-ViLL/Lerche-Hub/releases/download/v0.2.5/Lerche-Hub-0.1.9-Demo-v2.mp4) ·
+[**最新版演示**](#界面与演示) ·
+[**完整录像 (MP4)**](https://github.com/Suren-ViLL/Lerche-Hub/releases/download/v0.2.5/Lerche-Hub-0.1.9-Demo-v2.mp4) ·
 [**变更日志**](LERCHE.md) ·
 [**上游项目**](README.upstream.md)
 
 </div>
+
+<p align="center">
+  <a href="docs/lerche/v025-demo.webm">
+    <img src="docs/lerche/v025-demo.gif" alt="Lerche Hub v0.2.5 界面演示动图" width="92%">
+  </a><br>
+  <sub><b>Lerche Hub v0.2.5 实机演示预览</b>（示例数据，自动循环播放）· <a href="docs/lerche/v025-demo.webm">查看 WebM 视频 (196 KB)</a> · <a href="https://github.com/Suren-ViLL/Lerche-Hub/releases/download/v0.2.5/Lerche-Hub-0.1.9-Demo-v2.mp4">下载完整版实录 MP4 (18.3 MB)</a></sub>
+</p>
 
 ---
 
@@ -33,7 +41,39 @@
 
 ---
 
-## 界面一览
+## 界面与演示
+
+### v0.2.5 工作区与消息体验
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/lerche/v025-chat-light.png" alt="工作区动态浅色模式" width="100%"><br>
+      <sub>工作区动态（浅色）· 58px 精简栏、单排频道与默认简要卡片</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/lerche/v025-chat-dark.png" alt="工作区动态深色模式" width="100%"><br>
+      <sub>工作区动态（深色）· 一键展开全文、群发与只读复核</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/lerche/v025-sessions.png" alt="会话与 Git Worktree 管理" width="100%"><br>
+      <sub>会话管理 · 本区席位、用量概览与 Git Worktree 并行分支</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/lerche/v025-overview.png" alt="概览页" width="100%"><br>
+      <sub>概览 · 后台服务、智能体互发消息与 MCP 通道状态</sub>
+    </td>
+  </tr>
+</table>
+
+<sub>以上界面均由 <code>v0.2.5</code> 构建在纯示例演示模式下渲染截取，不包含任何个人数据。</sub>
+
+### 演示视频
+| 版本 | 格式 / 大小 | 说明 |
+| --- | --- | --- |
+| [**`v025-demo.webm`**](docs/lerche/v025-demo.webm) | WebM · 196 KB | **最新版 `v0.2.5` 界面导览**（概览 → 工作区动态 → 简要卡片展开 → 会话与 Worktree → 深色主题） |
+| [**`Lerche-Hub-0.1.9-Demo-v2.mp4`**](https://github.com/Suren-ViLL/Lerche-Hub/releases/download/v0.2.5/Lerche-Hub-0.1.9-Demo-v2.mp4) | MP4 · 18.3 MB | **完整版桌面实录视频**（挂载于 Release `v0.2.5`，含屏幕边缘 HUD 与多 AI 实时协作流程） |
 
 ### 屏幕边缘悬浮 HUD
 <p align="center">
@@ -41,26 +81,6 @@
   <img src="docs/videos/simple-mode-tour.webp" alt="侧边简约 HUD 模式" width="375"><br>
   <sub>顶部悬浮模式 · 侧边简约停靠模式（示例动图）</sub>
 </p>
-
-### 桌面控制中心（浅色 / 深色）
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/lerche/overview-light.png" alt="概览页" width="100%"><br>
-      <sub>概览 · 后台服务、MCP 通道与核心状态</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/lerche/settings-dark.png" alt="深色设置页" width="100%"><br>
-      <sub>深色主题 · 外观、透明度与用量显示</sub>
-    </td>
-  </tr>
-</table>
-
-<sub>注：上方两张设置页截图采自早期演示模式；最新 <code>v0.2.5</code> 浅色界面已进一步升级为无水印冷白/浅灰极简布局，配备可收起的 58px 精简图标栏与单行工作区顶栏。</sub>
-
-### 演示视频
-- [**下载 / 播放 `Lerche-Hub-0.1.9-Demo-v2.mp4`**（18.3 MB · MP4）](https://github.com/Suren-ViLL/Lerche-Hub/releases/download/v0.2.5/Lerche-Hub-0.1.9-Demo-v2.mp4)
-- 完整演示桌面 HUD、多 AI 互发、工作区管理与自然语言消息体验（`0.2.x` 新增拖拽/粘贴附件、单排频道栏、群发复核与简要卡片模式）。
 
 ---
 

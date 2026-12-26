@@ -15,7 +15,7 @@
 [**最新版演示**](#界面与演示) ·
 [**完整录像 (MP4)**](https://github.com/Suren-ViLL/Lerche-Hub/releases/download/v0.2.5/Lerche-Hub-0.1.9-Demo-v2.mp4) ·
 [**变更日志**](LERCHE.md) ·
-[**上游项目**](README.upstream.md)
+[**上游项目**](https://github.com/jazzenchen/agent-hud-open)
 
 </div>
 
@@ -215,4 +215,4 @@ node tooling/check-file-size.mjs
 
 - 协议：**[Apache License 2.0](LICENSE)**
 - 变更日志：[**LERCHE.md**](LERCHE.md)
-- 上游开源项目：[**jazzenchen/agent-hud-open**](https://github.com/jazzenchen/agent-hud-open)（原版说明见 [README.upstream.md](README.upstream.md)）
+- 上游开源项目：[**jazzenchen/agent-hud-open**](https://github.com/jazzenchen/agent-hud-open)
